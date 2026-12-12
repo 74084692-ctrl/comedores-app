@@ -1,0 +1,10 @@
+{"properties":[
+{"name":"app.seguridad.clave-cifrado","type":"java.lang.String","description":"Clave base64 para cifrar el DNI (AES-256-GCM). En produccion usar APP_CLAVE_CIFRADO."},
+{"name":"app.seguridad.max-intentos","type":"java.lang.Integer","description":"Intentos fallidos antes de bloquear la cuenta."},
+{"name":"app.seguridad.minutos-bloqueo","type":"java.lang.Integer","description":"Minutos de bloqueo tras exceder los intentos."},
+{"name":"app.seguridad.limite-auth-por-minuto","type":"java.lang.Integer","description":"Peticiones por minuto y por IP a login y registro."},
+{"name":"app.admin.usuario","type":"java.lang.String","description":"Usuario del administrador inicial."},
+{"name":"app.admin.correo","type":"java.lang.String","description":"Correo del administrador inicial."},
+{"name":"app.admin.password","type":"java.lang.String","description":"Contrasena del administrador inicial (vacia = aleatoria)."},
+{"name":"app.demo.datos","type":"java.lang.Boolean","description":"Crear comedores e insumos ficticios de demostracion."}
+]}
