@@ -1,0 +1,13 @@
+target/
+HELP.md
+.mvn/wrapper/maven-wrapper.jar
+.vscode/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+# Secretos: nunca se suben al repositorio
+.env
+backups/
+*.sql.gz
