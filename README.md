@@ -20,31 +20,39 @@ Licencia: MIT (ver `LICENSE`).
 
 **Requisitos:** Java 21, Docker Desktop. (No hace falta instalar Maven: se usa `mvnw`.)
 
-1. **Encender MySQL**
+1. **Crear tu archivo de configuración `.env`** (una sola vez; no se sube a Git)
+   ```powershell
+   copy .env.example .env
+   ```
+   El `.env` trae claves de **laboratorio** (base de datos y administrador `admin` / `Comedores#Admin2026`).
+   Cámbialas si vas a usar datos reales. La aplicación y Docker leen este mismo archivo.
+
+2. **Encender MySQL** (queda en el puerto **3307** de tu PC, para no chocar con otro MySQL en el 3306)
    ```powershell
    docker compose up -d
    ```
-   Espera ~20 segundos hasta que `docker ps` muestre `comedores-mysql` como *healthy*.
-
-2. **(Opcional pero recomendado) Elegir la contraseña del administrador**
-   ```powershell
-   $env:APP_ADMIN_PASSWORD = "UnaClave&Segura2026"
-   ```
-   Si no la defines, la aplicación **genera una al azar y la muestra una sola vez en la consola**
-   (busca el recuadro `CUENTA DE ADMINISTRADOR CREADA`).
+   Espera ~30 segundos hasta que `docker ps` muestre `comedores-mysql` como *healthy*.
 
 3. **Arrancar la aplicación**
    ```powershell
    .\mvnw spring-boot:run
    ```
+   Espera la línea `Started ComedoresApplication`. Si el puerto 8080 está ocupado, cierra la otra aplicación
+   o usa `.\mvnw spring-boot:run "-Dspring-boot.run.arguments=--server.port=8081"`.
 
-4. Abrir **http://localhost:8080** → *Ingresar* con el usuario `admin`.
+4. Abrir **http://localhost:8080** → *Ingresar* con `admin` y la clave de `APP_ADMIN_PASSWORD` de tu `.env`.
+   Si dejaste esa variable vacía, la clave se genera al azar y se muestra **una sola vez** en la consola
+   (recuadro `CUENTA DE ADMINISTRADOR CREADA`).
 
-5. **Apagar:** `Ctrl + C` en la terminal y `docker compose down` (los datos se conservan en el volumen `mysql_data`).
+5. **Apagar:** `Ctrl + C` en la terminal y `docker compose down` (los datos se conservan en el volumen `mysql_data`;
+   `docker compose down -v` los borra y vuelve a crear el administrador y los datos de prueba).
+
+**Datos de prueba:** al primer arranque se crean 3 comedores de prueba (Huancayo, El Tambo y Chilca, direcciones
+referenciales) y 5 insumos por comedor. No se crean personas. Pon `APP_DEMO_DATOS=false` para no crearlos.
 
 ### Ejecutar todo en contenedores
 ```powershell
-copy .env.example .env        # y edita los valores
+copy .env.example .env        # si aún no lo hiciste
 docker compose --profile app up -d --build
 ```
 
@@ -111,15 +119,15 @@ docker compose --profile app up -d --build
 
 ```powershell
 .\mvnw test                                   # pruebas unitarias (cifrado, hash, límites, contraseñas, control de acceso)
-.\scripts\pruebas_seguridad.ps1 -AdminClave "TU-CLAVE"   # pruebas de seguridad con la aplicación encendida
+powershell -ExecutionPolicy Bypass -File scripts\pruebas_seguridad.ps1 -AdminClave "TU-CLAVE"   # con la aplicación encendida
 ```
 La prueba `ComedoresApplicationTests` necesita MySQL encendido.
 
 ## Copias de seguridad
 
 ```powershell
-.\scripts\backup.ps1                              # crea backups\comedores_AAAA-MM-DD_HHMM.sql
-.\scripts\restore.ps1 backups\comedores_...sql    # restaura (pide confirmar)
+powershell -ExecutionPolicy Bypass -File scripts\backup.ps1   # crea backups\comedores_AAAA-MM-DD_HHMM.sql
+powershell -ExecutionPolicy Bypass -File scripts\restore.ps1 backups\comedores_...sql    # restaura (pide confirmar)
 ```
 
 ## Estructura (arquitectura MVC por capas)
