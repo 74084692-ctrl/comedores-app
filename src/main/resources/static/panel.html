@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel | Comedores Huancayo</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#vista">Saltar al contenido</a>
+
+  <header class="barra">
+    <nav class="navbar container" aria-label="Cuenta">
+      <a class="marca" href="panel.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v3a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6z"/><path d="M9 7c0-1.2 1-1.2 1-2.4"/><path d="M13 7c0-1.2 1-1.2 1-2.4"/></svg></span>Comedores Huancayo</a>
+      <div class="d-flex align-items-center gap-2">
+        <span id="quienSoy" class="small text-secondary d-none d-sm-inline"></span>
+        <button id="btnSalir" class="btn btn-suave btn-sm" type="button">Salir</button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <nav id="menu" class="menu-lateral" aria-label="Secciones"></nav>
+    <main>
+      <div id="avisoGlobal" class="alert d-none" role="status" aria-live="polite"></div>
+      <section id="vista" tabindex="-1" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <!-- Ventana generica para formularios (se arma desde panel.js) -->
+  <div class="modal fade" id="modalForm" tabindex="-1" aria-labelledby="modalTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+      <form class="modal-content" id="formGenerico" novalidate>
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="modalTitulo"></h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div id="formError" class="alert alert-danger d-none" role="alert"></div>
+          <div id="formCampos"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-suave" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" id="formGuardar" class="btn btn-principal">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="assets/api.js"></script>
+  <script src="assets/panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7b3"/><stop offset="1" stop-color="#fff6e0"/></linearGradient>
+    <linearGradient id="piso" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8f5b"/><stop offset="1" stop-color="#1b6b42"/></linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#cielo)"/>
+  <circle cx="980" cy="150" r="70" fill="#f6b73c"/>
+  <circle cx="980" cy="150" r="95" fill="#f6b73c" opacity=".25"/>
+  <!-- cerros andinos -->
+  <path d="M0 430 L170 270 L300 380 L470 220 L650 400 L820 280 L1000 390 L1200 300 L1200 700 L0 700Z" fill="#7fb894"/>
+  <path d="M0 480 L140 380 L280 450 L440 350 L620 470 L800 380 L980 470 L1200 400 L1200 700 L0 700Z" fill="#4f9f72"/>
+  <rect y="520" width="1200" height="180" fill="url(#piso)"/>
+  <!-- mesa -->
+  <rect x="190" y="470" width="820" height="26" rx="8" fill="#8a5a36"/>
+  <rect x="230" y="496" width="22" height="150" fill="#6e4528"/>
+  <rect x="948" y="496" width="22" height="150" fill="#6e4528"/>
+  <!-- olla grande -->
+  <ellipse cx="600" cy="468" rx="150" ry="14" fill="#00000022"/>
+  <path d="M455 340 Q455 470 600 470 Q745 470 745 340Z" fill="#c8602d"/>
+  <path d="M455 340 Q455 470 600 470 Q745 470 745 340Z" fill="#ffffff" opacity=".08"/>
+  <ellipse cx="600" cy="340" rx="145" ry="26" fill="#a24b20"/>
+  <ellipse cx="600" cy="340" rx="125" ry="18" fill="#f2b54b"/>
+  <rect x="430" y="352" width="28" height="14" rx="7" fill="#8f3f19"/>
+  <rect x="742" y="352" width="28" height="14" rx="7" fill="#8f3f19"/>
+  <!-- vapor -->
+  <path d="M540 300 q-22 -30 0 -55 q22 -25 0 -55" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity=".8"/>
+  <path d="M600 290 q-22 -30 0 -55 q22 -25 0 -55" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity=".8"/>
+  <path d="M660 300 q-22 -30 0 -55 q22 -25 0 -55" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity=".8"/>
+  <!-- platos -->
+  <g>
+    <ellipse cx="330" cy="462" rx="70" ry="12" fill="#f4efe6"/><ellipse cx="330" cy="456" rx="56" ry="8" fill="#e8c26a"/><circle cx="312" cy="452" r="9" fill="#b5651d"/><circle cx="338" cy="450" r="9" fill="#b5651d"/><circle cx="350" cy="456" r="7" fill="#7fb03a"/>
+    <ellipse cx="880" cy="462" rx="70" ry="12" fill="#f4efe6"/><ellipse cx="880" cy="456" rx="56" ry="8" fill="#e8c26a"/><circle cx="862" cy="452" r="9" fill="#b5651d"/><circle cx="888" cy="450" r="9" fill="#b5651d"/><circle cx="900" cy="456" r="7" fill="#7fb03a"/>
+  </g>
+  <!-- papas y maiz -->
+  <g fill="#c99a52"><ellipse cx="215" cy="462" rx="20" ry="13"/><ellipse cx="245" cy="466" rx="18" ry="11"/></g>
+  <g fill="#f2c230"><ellipse cx="975" cy="456" rx="10" ry="22" transform="rotate(20 975 456)"/><ellipse cx="995" cy="460" rx="10" ry="22" transform="rotate(-10 995 460)"/></g>
+  <!-- personas (siluetas simples) -->
+  <g>
+    <circle cx="120" cy="420" r="26" fill="#5b3a29"/><path d="M80 560 Q80 465 120 465 Q160 465 160 560Z" fill="#e0643d"/>
+    <circle cx="1080" cy="420" r="26" fill="#5b3a29"/><path d="M1040 560 Q1040 465 1080 465 Q1120 465 1120 560Z" fill="#3b82a0"/>
+  </g>
+</svg>

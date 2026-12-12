@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ingresar | Comedores Huancayo</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="barra">
+    <nav class="navbar container" aria-label="Principal"><a class="marca" href="index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v3a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6z"/><path d="M9 7c0-1.2 1-1.2 1-2.4"/><path d="M13 7c0-1.2 1-1.2 1-2.4"/></svg></span>Comedores Huancayo</a></nav>
+  </header>
+
+  <main id="contenido" class="fondo-portada">
+    <div class="container py-4"><div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-5">
+        <div class="tarjeta p-4">
+          <h1 class="h3 mb-3">Ingresar al sistema</h1>
+          <div id="aviso" class="alert d-none" role="alert"></div>
+
+          <form id="formLogin" novalidate>
+            <div class="mb-3">
+              <label for="usuario" class="form-label">Usuario</label>
+              <input id="usuario" name="username" class="form-control" type="text" autocomplete="username" autocapitalize="none" required maxlength="30">
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label">Contrasena</label>
+              <input id="password" name="password" class="form-control" type="password" autocomplete="current-password" required maxlength="72">
+            </div>
+            <button id="btnIngresar" class="btn btn-principal w-100" type="submit">Ingresar</button>
+          </form>
+
+          <p class="mt-3 mb-0">&iquest;No tienes cuenta? <a href="registro.html">Registrate aqui</a>. Un administrador debe aprobarla.</p>
+        </div>
+      </div>
+    </div>
+    </div>
+  </main>
+  <script src="assets/api.js"></script>
+  <script src="assets/login.js"></script>
+</body>
+</html>

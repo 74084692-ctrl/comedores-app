@@ -1,0 +1,99 @@
+/* Estilo simple y amigable: fondo claro, tarjetas blancas, botones grandes, verde como color principal */
+:root {
+  --verde: #1f7a4d;
+  --verde-osc: #145c39;
+  --verde-claro: #e6f4ec;
+  --ambar: #f2a31b;
+  --fondo: #f5f7f6;
+  --borde: #dfe6e2;
+  --texto: #1f2a24;
+  --suave: #5f6f66;
+  --bs-body-bg: var(--fondo);
+  --bs-body-color: var(--texto);
+  --bs-link-color: var(--verde);
+  --bs-link-hover-color: var(--verde-osc);
+  --bs-border-radius: .8rem;
+}
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 1.05rem; background: var(--fondo); color: var(--texto); }
+h1, h2, h3, h4, h5 { color: var(--texto); font-weight: 700; }
+:focus-visible { outline: 3px solid var(--ambar); outline-offset: 2px; }
+.saltar { position: absolute; left: -999px; top: 0; background: var(--verde); color: #fff; padding: .5rem 1rem; z-index: 2000; }
+.saltar:focus { left: 0; }
+
+/* Barra superior */
+.barra { background: #fff; border-bottom: 1px solid var(--borde); }
+.barra .navbar { --bs-navbar-padding-x: .75rem; }
+.marca { display: flex; align-items: center; gap: .5rem; font-weight: 800; color: var(--verde) !important; text-decoration: none; font-size: 1.2rem; }
+.marca .logo { width: 2rem; height: 2rem; border-radius: .6rem; background: var(--verde); color: #fff; display: grid; place-items: center; font-size: 1.1rem; }
+
+/* Botones grandes y claros */
+.btn { font-weight: 600; border-radius: .8rem; padding: .6rem 1.2rem; }
+.btn-principal { background: var(--verde); border-color: var(--verde); color: #fff; }
+.btn-principal:hover, .btn-principal:focus { background: var(--verde-osc); border-color: var(--verde-osc); color: #fff; }
+.btn-suave { background: var(--verde-claro); border-color: var(--verde-claro); color: var(--verde-osc); }
+.btn-suave:hover { background: #cfe8da; border-color: #cfe8da; color: var(--verde-osc); }
+.btn-sm { padding: .35rem .8rem; border-radius: .6rem; }
+
+/* Tarjetas */
+.tarjeta { background: #fff; border: 1px solid var(--borde); border-radius: 1rem; box-shadow: 0 1px 3px rgba(20, 60, 40, .06); }
+.indicador { padding: 1.1rem 1rem; }
+.indicador .numero { font-size: 2.2rem; font-weight: 800; color: var(--verde); line-height: 1.1; }
+.indicador .etiqueta { color: var(--suave); font-size: .95rem; }
+.accion { display: flex; align-items: center; gap: .8rem; padding: 1rem 1.1rem; text-decoration: none; color: var(--texto); font-weight: 700; }
+.accion:hover { border-color: var(--verde); color: var(--verde-osc); }
+.accion .ico { width: 3rem; height: 3rem; border-radius: 50%; background: var(--verde-claro); color: var(--verde); display: grid; place-items: center; }
+
+/* Inicio publico */
+.hero, .bienvenida {
+  /* Si pones tu propia foto en images/portada.jpg, se usa automaticamente; si no, se ve la ilustracion */
+  background-image: linear-gradient(rgba(14, 70, 44, .72), rgba(14, 70, 44, .72)), url("images/portada.jpg");
+  background-size: cover; background-position: center; background-color: var(--verde); color: #fff; border-radius: 1.4rem;
+}
+.hero { padding: 4.5rem 1.5rem; }
+.bienvenida { padding: 1.6rem 1.5rem; margin-bottom: 1.2rem; }
+.bienvenida h1 { color: #fff; font-size: 1.6rem; margin: 0 0 .2rem; }
+.bienvenida p { margin: 0; color: #e1f3e8; }
+.fondo-portada { min-height: calc(100vh - 4.2rem); background-image: linear-gradient(rgba(14, 70, 44, .35), rgba(14, 70, 44, .35)), url("images/portada.jpg"); background-size: cover; background-position: center; display: flex; align-items: center; }
+.fondo-portada .tarjeta { box-shadow: 0 10px 30px rgba(0, 0, 0, .18); }
+.menu-lateral svg, .accion svg { display: block; }
+.hero h1 { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.hero .lead { color: #e1f3e8; }
+.hero .btn-light { color: var(--verde-osc); }
+.paso { text-align: center; padding: 1.4rem 1rem; }
+.paso .ico { width: 3.4rem; height: 3.4rem; margin: 0 auto .6rem; border-radius: 50%; background: var(--verde-claro); color: var(--verde); display: grid; place-items: center; }
+.pilar { border-top: 5px solid var(--ambar); }
+
+/* Formularios */
+.form-label { font-weight: 600; }
+.form-control, .form-select { border-color: #c9d4ce; padding: .65rem .85rem; border-radius: .7rem; }
+.form-control:focus, .form-select:focus { border-color: var(--verde); box-shadow: 0 0 0 .2rem rgba(31, 122, 77, .2); }
+
+/* Tablas */
+.tabla-wrap { overflow-x: auto; }
+.table { --bs-table-bg: transparent; }
+.table thead th { background: var(--verde-claro); color: var(--verde-osc); white-space: nowrap; border: 0; }
+
+.insignia-pendiente { background: #fff0c9; color: #6b4a00; }
+.insignia-activo { background: #d5efdc; color: #1c5a2e; }
+.insignia-inactivo { background: #e8ecea; color: #44514a; }
+.reglas { list-style: none; padding-left: 0; font-size: .92rem; margin-bottom: 0; color: var(--suave); }
+.nota-privacidad, .pie { font-size: .9rem; color: var(--suave); }
+.ancho-texto { max-width: 46rem; }
+
+/* Panel: menu lateral en computadora, barra inferior en celular */
+.layout { display: grid; grid-template-columns: 13rem 1fr; gap: 1.5rem; max-width: 1200px; margin: 0 auto; padding: 1.2rem .75rem 2rem; }
+.menu-lateral { background: #fff; border: 1px solid var(--borde); border-radius: 1rem; padding: .5rem; display: flex; flex-direction: column; gap: .25rem; position: sticky; top: 1rem; align-self: start; }
+.menu-lateral a { display: flex; align-items: center; gap: .7rem; padding: .7rem .9rem; border-radius: .8rem; color: var(--texto); text-decoration: none; font-weight: 600; white-space: nowrap; }
+.menu-lateral a:hover { background: var(--verde-claro); }
+.menu-lateral a.activo { background: var(--verde); color: #fff; }
+.menu-lateral .ico { display: grid; place-items: center; }
+
+@media (max-width: 767.98px) {
+  body { font-size: 1rem; }
+  .layout { display: block; padding-bottom: 5.5rem; }
+  .menu-lateral { border-radius: 0; position: fixed; left: 0; right: 0; bottom: 0; top: auto; flex-direction: row; gap: 0; background: #fff; border-top: 1px solid var(--borde); z-index: 1030; overflow-x: auto; padding: .3rem; }
+  .menu-lateral a { flex: 1 0 auto; flex-direction: column; gap: .1rem; padding: .4rem .7rem; font-size: .72rem; border-radius: .6rem; }
+  .menu-lateral .ico { font-size: 1.3rem; }
+  .indicador .numero { font-size: 1.9rem; }
+  .hero { padding: 2rem 1rem; }
+}
